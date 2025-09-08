@@ -1,0 +1,43 @@
+<nav class="navbar navbar-expand-lg" style="background-color: black;">
+    <div class="container-fluid">
+        <a class="navbar-brand" href="{{ url_for('homepage') }}" style="color: yellow; font-weight: bold;">
+            Biblioteca
+        </a>
+        <div class="collapse navbar-collapse">
+            <ul class="navbar-nav me-auto">
+                <li class="nav-item">
+                    <a href="{{ url_for('livro_lista') }}" class="btn m-1" style="background-color: black; color: yellow; border: 1px solid yellow;">
+                        Livros
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a href="{{ url_for('livro_novo') }}" class="btn m-1" style="background-color: yellow; color: black; border: 1px solid black;">
+                        Cadastrar Livro
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a href="{{ url_for('emprestimo_lista') }}" class="btn m-1" style="background-color: black; color: yellow; border: 1px solid yellow;">
+                        Empréstimos
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a href="{{ url_for('emprestimo_novo') }}" class="btn m-1" style="background-color: yellow; color: black; border: 1px solid black;">
+                        Novo Empréstimo
+                    </a>
+                </li>
+            </ul>
+            <span class="navbar-text" style="color: yellow;">
+                {% if current_user.is_authenticated %}
+                    {{ current_user.nome }}
+                    <a href="{{ url_for('logout') }}" class="btn btn-sm ms-2" style="background-color: yellow; color: black; border: 1px solid black;">
+                        Sair
+                    </a>
+                {% else %}
+                    <a href="{{ url_for('cadastro') }}" class="btn btn-sm" style="background-color: yellow; color: black; border: 1px solid black;">
+                        Cadastrar
+                    </a>
+                {% endif %}
+            </span>
+        </div>
+    </div>
+</nav>

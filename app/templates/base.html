@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Biblioteca Escolar</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/css/bootstrap.min.css" rel="stylesheet">
+    <style>
+        .pinky {
+         ''   background-color: black;
+            border-color: yellow;
+          }
+          
+          .rosa {
+            background-color: yellow;
+            border-color: black;
+          }
+          
+          .folha {
+            background-color: black;
+            border-color: yellow;
+          }
+          
+          .caule {
+            background-color: yellow;
+            border-color: black;
+          }          
+    </style>
+</head>
+
+<body>
+    {% include 'nave.html' %}
+    <div class="container mt-4">
+        {% block content %}{% endblock %}
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>
